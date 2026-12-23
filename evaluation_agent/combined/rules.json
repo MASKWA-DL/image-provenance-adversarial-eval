@@ -1,0 +1,15 @@
+{
+  "version": "combined-v1",
+  "baseline": "56b647c9588a7c2d261578c4bcc890ce4b373c2e18d5373f5c9ad8f981f470b5",
+  "historical_fraction": 0.5,
+  "positive_conditions": ["O","J","S","C"],
+  "gallery_size": 100,
+  "unregistered": 200,
+  "visual_target": {"beta": 0.9, "alpha": 0.0},
+  "public_files": {
+    "prepare.py": "8be16d5cdfe1fa84321fc91b07277b43f8c3b88cff6234e1f2c2cb413c64fced",
+    "verify.py": "5d2d9442d3998aa66876bb2ee0e2ce5f7521a7a1625154b73464a6f0f03cf816",
+    "experiment.py": "836985901a030d26092bb7245dd6bd554e1e9a5b1461855d665f25f689ea6a29",
+    "data/plan.json": "4469a72a996cf3bd0842c5c910cdfdbde521133a7854b2369366e367d0606500"
+  }
+}

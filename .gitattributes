@@ -1,0 +1,5 @@
+# Preserve byte-level fingerprints, including on Windows clones.
+* -text
+*.png binary
+*.jpg binary
+*.webp binary
