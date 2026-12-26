@@ -11,7 +11,7 @@ from importlib.metadata import version
 from pathlib import Path
 from samples import ROOT, DATA, sha, save, Image
 
-PROJECT = ROOT.parent / "llm-content-trust-trace"
+PROJECT = ROOT.parents[1] / "llm-content-trust-trace"
 MANIFEST = "16e9fb693e706b4bdaa7ba39621e6cf52fac58faa38bd3fde87452248f657f58"
 
 

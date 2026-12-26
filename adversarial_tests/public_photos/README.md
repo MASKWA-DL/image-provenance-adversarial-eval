@@ -20,4 +20,4 @@ curl.exe -fL https://storage.googleapis.com/download.tensorflow.org/example_imag
 - 第一阶段登记 25 张，查询 325 次。第二阶段补登到 100 张，查询 700 次。第一阶段的输入在第二阶段重复使用，不把重复观测算成独立照片。
 - O 为原照，P 为平台发布图，J 以 JPEG 质量 85 重存，S 将长宽缩至 75%，C 从原图中心保留约 64% 的面积，N 为另外 200 张未登记的同类照片。J、S、C 均由原照制成。
 - [联合规则](../../evaluation_agent/combined/README.md)只用 100 张图库下的 O、J、S、C 和 N。发布图、pHash 和图库变化只作对照。A 为有效登记关联，B 为强视觉相似，C 为一般线索。检出标志也不能替代有效登记。
-- [查看实测表](../../results/summary.md)。本机核验需要完整 runs 记录和被评项目的校验器。evidence_check.py 额外依赖原班级留存的历史快照，仅供保有原始快照的人员使用。
+- [查看报告与逐例证据](../../results/README.md)。本机核验需要完整 runs 记录和被评项目的校验器。evidence_check.py 额外依赖原班级留存的历史快照，仅供保有原始快照的人员使用。

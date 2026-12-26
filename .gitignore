@@ -2,6 +2,7 @@
 /.venv/
 /.runtime/
 /llm-content-trust-trace/
+/start.cmd
 .env
 .env.*
 *.pem
@@ -11,6 +12,7 @@
 *.db*
 *.log
 *.zip
+*.bundle
 *.tgz
 __pycache__/
 *.py[cod]
@@ -24,7 +26,10 @@ Thumbs.db
 /evaluation_agent/evidence/
 /evaluation_agent/combined/reports/
 /evaluation_agent/combined/latest.txt
-/adversarial_tests/runs/
+/adversarial_tests/synthetic/samples/
+/adversarial_tests/synthetic/runs/
+# Local comparison of signed records requires the private historical snapshots.
+/adversarial_tests/reproducibility/
 /adversarial_tests/public_photos/runs/
 /adversarial_tests/public_photos/data/*
 !/adversarial_tests/public_photos/data/plan.sha256

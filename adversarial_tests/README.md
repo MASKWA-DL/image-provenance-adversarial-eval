@@ -1,22 +1,26 @@
-# 算法鲁棒性测试
+# 图像检索与判级对抗测试
 
-本组选择 E3 受控对抗，围绕两个问题验证现有视觉判级逻辑。第一，同一作品经过正常处理后能否找对登记原图并达到强相似。第二，从未登记但画面接近的照片会获得什么证据等级。这里没有要求实施组新增功能。
+[返回完整报告](../results/README.md)　·　[初测数据](../results/cases.csv)　·　[复测数据](../results/repeat.csv)
 
-| 样本集 | 用途 | 运行入口 |
+## 正式实验
+
+[公开照片实验](public_photos/README.md)使用 TF Flowers 的 300 张照片。两轮沿用同一批样本，每轮重新登记，在 25 张和 100 张图库中分别检测。只将 100 张图库里的以下两项计入[联合评分](../evaluation_agent/combined/README.md)。
+
+| 测试 | 操作 | 需要核对的结果 |
 |---|---|---|
-| [合成样本](samples/manifest.json) | 6 个主题，48 个固定输入和当轮 6 张发布图，每轮另测 6 次定位 | [run.cmd](run.cmd) |
-| [TF Flowers 公开照片](public_photos/README.md) | 100 张登记、200 张未登记，比较 25 张与 100 张图库 | [experiment.py](public_photos/experiment.py) |
+| T1 同源变体 | 100 张作品各查询原照、JPEG、缩小图和中心裁剪图 | 首位是否正确，四种输入是否都达到强相似 |
+| T2 未登记相似图 | 查询 200 张未登记的同类照片 | 强相似数量和登记关联数量分别统计 |
 
-![合成图片预览，按行依次为登记原图、相似构图、不同布局、异题对照](samples/index.png)
+## 可选演示
 
-## 合成样本操作
+[synthetic](synthetic/) 用六个主题演示图片改名、转码、裁剪和构图变化。演示不计分。首次运行由 [samples.py](synthetic/samples.py) 在本机生成 48 个固定输入，每轮另生成 6 张发布图。生成的图片与运行记录不进入 Git。
 
-在仓库根目录准备好被评项目和本地模型。运行两轮可比较跨轮稳定性。每轮仅登记 O 目录中的 6 张图片，使用该轮平台生成的 P 图验证水印。其余输入包含 JPEG 85、无损 WebP、同字节改名、轴对齐裁剪、同模板新图及异题对照。
+准备好本地环境和被评项目后，在仓库根目录运行两次演示并比较结果。
 
 ~~~powershell
-.\adversarial_tests\run.cmd
-.\adversarial_tests\run.cmd
-.\.venv\Scripts\python.exe -B -X utf8 adversarial_tests/compare.py
+.\adversarial_tests\synthetic\run.cmd
+.\adversarial_tests\synthetic\run.cmd
+.\.venv\Scripts\python.exe -B -X utf8 adversarial_tests/synthetic/compare.py
 ~~~
 
-脚本将各轮结果写入本地 runs。audit.py 核对输入摘要、检测签名和统计表。compare.py 默认比较最近两轮。已知原图条件下的定位以交并比 0.5 作为辅助观察线。合成组不参与联合计分。可直接查看[第一轮](../results/synthetic-20261221T132600569642Z.md)与[第二轮](../results/synthetic-20261221T132831184864Z.md)的汇总。
+每轮记录保存在 `synthetic/runs/`。[audit.py](synthetic/audit.py) 核对输入摘要、检测签名和统计表，[compare.py](synthetic/compare.py) 默认比较最近两轮。
